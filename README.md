@@ -1,6 +1,6 @@
-# FLIGHT400 Lab · American Eagle Bobathon
+# FLIGHT400 Lab · Wabtec Bobathon
 
-This repository contains the lab materials for the American Eagle IBM i Modernization Bobathon — a hands-on workshop where participants use IBM Bob IDE to explore, modernize, and extend a real IBM i application (FLIGHT400). Exercises cover code explanation, RPG modernization, system querying, React app generation, field expansion, SQL optimization, and automated testing.
+This repository contains the lab materials for the Wabtec IBM i Modernization Bobathon — a hands-on workshop where participants use IBM Bob IDE to explore, modernize, and extend a real IBM i application (FLIGHT400). Exercises cover code explanation, RPG modernization, system querying, React app generation, field expansion, SQL optimization, and automated testing.
 
 ---
 

@@ -815,10 +815,10 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
                 <div class="step-num">2</div>
                 <div class="step-body">
                   <div class="step-title">Forward your port to your laptop</div>
-                  <div class="step-desc">The app runs on the IBM i, so your laptop needs a tunnel to port <code>30nn</code>. In <strong>PowerShell</strong> / <strong>Windows Terminal</strong> (Windows) or <strong>Terminal</strong> (macOS) on your laptop, from the folder that contains <code>ae_primary_key.pem</code> (for example <code>cd ~/Downloads</code>), run the command below and leave it running. No <code>sudo</code> or administrator rights are needed because port <code>30nn</code> is above 1024.</div>
+                  <div class="step-desc">The app runs on the IBM i, so your laptop needs a tunnel to port <code>30nn</code>. In <strong>PowerShell</strong> / <strong>Windows Terminal</strong> (Windows) or <strong>Terminal</strong> (macOS) on your laptop, from the folder that contains <code>primary_key.pem</code> (for example <code>cd ~/Downloads</code>), run the command below and leave it running. No <code>sudo</code> or administrator rights are needed because port <code>30nn</code> is above 1024.</div>
                   <div class="warn-box">⚠️ Run this on your <strong>laptop</strong>, never in Bob's IBM i PASE terminal.</div>
                   <div class="info-box">🛠️ <strong>Problems?</strong> SSH says <strong>UNPROTECTED PRIVATE KEY FILE</strong>: see <strong>T2</strong>. The command errors or the tunnel will not stay up: see <strong>T3</strong>. Both are in <strong>Lab 4 Troubleshooting</strong> below.</div>
-                  <div class="step-prompt"><pre>ssh -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i ae_primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-prompt"><pre>ssh -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-screenshot">
                     <img src="img/cmdworked.png" alt="Terminal showing the Welcome to IBM Technology Zone banner and a $ prompt after the port forward connected"/>
                     <div class="step-screenshot-caption">This screen means the port forwarding was successful</div>
@@ -872,17 +872,17 @@ curl -I http://127.0.0.1:30nn</pre><button class="copy-btn" aria-label="Copy">Co
                 <div class="step-num">2</div>
                 <div class="step-body">
                   <div class="step-title">T2 — SSH says "UNPROTECTED PRIVATE KEY FILE" (mainly Windows; macOS / Linux fix included)</div>
-                  <div class="step-desc">SSH refuses a private key that other users on your laptop can read. Fix it from the folder that holds <code>ae_primary_key.pem</code>.</div>
+                  <div class="step-desc">SSH refuses a private key that other users on your laptop can read. Fix it from the folder that holds <code>primary_key.pem</code>.</div>
                   <div class="step-desc mt-m"><strong>macOS / Linux</strong> — in <strong>Terminal</strong>:</div>
                   <div class="step-prompt"><pre>cd ~/Downloads
-chmod 600 ae_primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+chmod 600 primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-m"><strong>Windows</strong> — in <strong>PowerShell</strong>, first look at who has access:</div>
                   <div class="step-prompt"><pre>cd $HOME\Downloads
-icacls ae_primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+icacls primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-s">Your own account must keep access. Other users or groups must not be able to read the key. To remove inherited access and grant read access to only your account, run (as Administrator if it fails):</div>
-                  <div class="step-prompt"><pre>icacls ae_primary_key.pem /inheritance:r /grant:r "$($env:USERNAME):R"</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-desc mt-s">Run <code>icacls ae_primary_key.pem</code> again to confirm, then retry the SSH command from 4.4.</div>
-                  <div class="warn-box">⚠️ <strong>Only if</strong> <code>icacls</code> still lists an unusual <code>BUILTIN\BUILTIN</code> entry (SID <code>S-1-5-32</code>) after the command above, remove that one entry. Do not remove other entries, and ask your IT team if you cannot change permissions safely:<br/><br/><code>icacls ae_primary_key.pem /remove:g "*S-1-5-32"</code></div>
+                  <div class="step-prompt"><pre>icacls primary_key.pem /inheritance:r /grant:r "$($env:USERNAME):R"</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc mt-s">Run <code>icacls primary_key.pem</code> again to confirm, then retry the SSH command from 4.4.</div>
+                  <div class="warn-box">⚠️ <strong>Only if</strong> <code>icacls</code> still lists an unusual <code>BUILTIN\BUILTIN</code> entry (SID <code>S-1-5-32</code>) after the command above, remove that one entry. Do not remove other entries, and ask your IT team if you cannot change permissions safely:<br/><br/><code>icacls primary_key.pem /remove:g "*S-1-5-32"</code></div>
                 </div>
               </div>
 
@@ -893,17 +893,17 @@ icacls ae_primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</
                   <div class="step-desc">Check, in order:
                     <ul class="detail-list">
                       <li>The command runs in <strong>PowerShell / Terminal on your laptop</strong>, not in Bob's PASE terminal.</li>
-                      <li>The key file exists. <strong>Windows:</strong> in PowerShell run <code>Test-Path ae_primary_key.pem</code> from the folder that holds it. <strong>macOS / Linux:</strong> run <code>ls ae_primary_key.pem</code>.</li>
+                      <li>The key file exists. <strong>Windows:</strong> in PowerShell run <code>Test-Path primary_key.pem</code> from the folder that holds it. <strong>macOS / Linux:</strong> run <code>ls primary_key.pem</code>.</li>
                       <li>On the first connection SSH asks you to confirm the host fingerprint. Ask your instructor to confirm it before typing <code>yes</code>.</li>
                       <li>The terminal window stays open. If you are back at a plain prompt, the tunnel stopped. Run the command again.</li>
                     </ul>
                   </div>
                   <div class="step-desc mt-s">To make SSH fail loudly when the local port cannot be used, add <code>-N</code> and <code>-o ExitOnForwardFailure=yes</code>:</div>
-                  <div class="step-prompt"><pre>ssh -o ExitOnForwardFailure=yes -N -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i ae_primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-prompt"><pre>ssh -o ExitOnForwardFailure=yes -N -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-s"><strong>Windows only:</strong> in a <strong>second</strong> PowerShell window you can test whether the local port is listening. <code>TcpTestSucceeded : True</code> means the tunnel is up:</div>
                   <div class="step-prompt"><pre>Test-NetConnection 127.0.0.1 -Port 30nn</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-s"><strong>Port already used on your laptop?</strong> Keep the remote port <code>30nn</code> and forward to a different local port, for example <code>8080</code>:</div>
-                  <div class="step-prompt"><pre>ssh -o ExitOnForwardFailure=yes -N -L 8080:127.0.0.1:30nn -o ServerAliveInterval=15 -i ae_primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-prompt"><pre>ssh -o ExitOnForwardFailure=yes -N -L 8080:127.0.0.1:30nn -o ServerAliveInterval=15 -i primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-s">Then open <code>http://127.0.0.1:8080</code> instead.</div>
                 </div>
               </div>

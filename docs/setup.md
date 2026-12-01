@@ -169,9 +169,9 @@ Now we will connect to the TechZone Application by choosing your server, IP addr
 
 In this step, we are linking the SSH key with the server to make a connection. Your instructor has sent you a zip file. Double-click it to open it. When it asks for a password, enter the password your instructor gives you. After you enter it, you will see a **.pem key file**. Save it somewhere you can find it, because you will use this private key to connect Bob to IBM i.
 
-1. **Extract the encrypted private key archive** — Your instructor has provided a password-protected zip file containing your private key. Double-click the zip file, and you will be prompted to enter a password. Enter the password your instructor gives you. This should leave you with the `ae_primary_key.pem` file, which is the private key you will use to connect to your IBM i server for today's lab.
+1. **Extract the encrypted private key archive** — Your instructor has provided a password-protected zip file containing your private key. Double-click the zip file, and you will be prompted to enter a password. Enter the password your instructor gives you. This should leave you with the `primary_key.pem` file, which is the private key you will use to connect to your IBM i server for today's lab.
 
-   > 💡 **Tip:** Keep `ae_primary_key.pem` in a known folder on your computer (such as your **Downloads** folder) so you can easily browse to it when connecting.
+   > 💡 **Tip:** Keep `primary_key.pem` in a known folder on your computer (such as your **Downloads** folder) so you can easily browse to it when connecting.
 
    > 💡 **Key permissions:** You don't need to change anything on the key file now. If you reach Lab 4 and SSH reports **UNPROTECTED PRIVATE KEY FILE**, follow the key-permissions fix (**T2**, mostly Windows) in the **Lab 4 Troubleshooting** section.
 
@@ -179,7 +179,7 @@ In this step, we are linking the SSH key with the server to make a connection. Y
 
 ## 0.5 — Connect Bob IDE to IBM i
 
-1. **Add a new connection** — Click the IBM i icon in the Activity Bar (indicated by the red arrow in the screenshot below), then click the blue **Connect to an IBM i** button. For the connection name, enter `FLGHT4nn`. Enter the host IP `<myIPaddress>` and the user profile `ITZUSER`. You don't need a password. You will use the private key instead. Click **Select File** to find the `ae_primary_key.pem` private key you saved in step 0.4, then click **Connect**.
+1. **Add a new connection** — Click the IBM i icon in the Activity Bar (indicated by the red arrow in the screenshot below), then click the blue **Connect to an IBM i** button. For the connection name, enter `FLGHT4nn`. Enter the host IP `<myIPaddress>` and the user profile `ITZUSER`. You don't need a password. You will use the private key instead. Click **Select File** to find the `primary_key.pem` private key you saved in step 0.4, then click **Connect**.
 
    ![IBM i icon in the Bob Activity Bar](img/ibmi_icon.png)
 
