@@ -7,15 +7,18 @@
 
 ## How to Get a Bob Team for the Workshop
 
-To run this workshop, you must set up a Bob enterprise team and assign the required entitlements to your attendees.
+To run this workshop, you must provision Bob licenses for your attendees. There are two paths, both described in the [Bob license provisioning guide](https://ibm.box.com/s/eiwj5zdqayajgo4xmpt4w5jjv9da3n5o). Choose a path before you reserve anything.
 
-1. Open [Journey to Bob Enterprise Subscriptions](https://techzone.ibm.com/collection/bob-enterprise-sales-assets/journey-bob-enterprise-subscriptions) on IBM TechZone.
-2. Reserve the offering **"Request Bob Enterprise Team w/ i Premium Add-on"**.
-3. After the reservation is provisioned, log in to the Bob admin portal at [https://bob.ibm.com/admin/](https://bob.ibm.com/admin/).
-4. Add the client developers (attendees) to the enterprise organization.
-5. Assign each attendee the **Premium Package for i** entitlement.
+### Path 1 — Faster provisioning, no admin page
 
-Once added and assigned, attendees should receive the "You've been invited to join your team" email as described in step 0.1 of the attendee guide.
+- Provisioning is faster than Path 2.
+- You don't get the admin page, so you can't view the team or add users to the plan.
+- You can still give attendees access with the TechZone **Share** feature.
+
+### Path 2 — About one week, includes the admin page
+
+- Provisioning takes about one week, so plan ahead.
+- You get the admin page, where you can view the team and add users to the plan.
 
 ## How to Get an IBM i Virtual Machine (aka LPAR)
 
@@ -372,6 +375,66 @@ Known problems, from the instructor's point of view: what to check and what to t
 | Exercise 4: Bob looks stuck starting Vite | The Vite task in Bob is stuck, but the server may already be running. | Do not recreate the project. Stop only the stuck Bob task. In an IBM i PASE terminal in Bob, check that Vite is running (`ps -ef \| grep '[v]ite'`) and that the attendee's port answers (`curl -I http://127.0.0.1:30nn`, where `30nn` is the attendee's Dev Port). `HTTP 200` means the server responds, but not that the React page renders. Continue with the SSH tunnel step. |
 | Exercise 4: the SSH tunnel will not start, or the browser says "connection refused" | The tunnel command was run in the wrong terminal, the key file was not found, the first-connection host fingerprint prompt was not answered, or the tunnel window was closed. | Check in order: the command runs in PowerShell / Terminal **on the attendee's laptop**, not in Bob's PASE terminal; the key file exists in the current folder; the host fingerprint prompt on the first connection was confirmed with you before typing `yes`; the tunnel terminal window is still open (if it is back at a plain prompt, the tunnel stopped, so run it again). If the local port is already used on the laptop, keep the remote port and forward to a different local port (for example `8080`). |
 | Exercise 4: the browser page is blank | Usually a JavaScript error from an import Bob generated that does not exist in the installed Carbon version (in `src/CreateOrder.jsx`). | Have the attendee open the browser console (F12) and hard refresh, then fix the specific red error. Do not regenerate the project. Known cases: `Airplane` from `@carbon/icons-react` should be `Plane`; `Divider` from `@carbon/react` does not exist and should be `<hr className="cds--divider" />`. Bob can fix it if asked to check the named imports against `node_modules`, without starting another server. IBM Plex font `404` messages in the console are harmless. |
+
+## Pre-Session Checklist
+
+Run through this before the session. Each row links to the section that explains how to do it.
+
+| Done | Item | How to check | Section |
+|:---:|---|---|---|
+| ☐ | Bob access provisioned and attendees assigned the **Premium Package for i** | Every attendee has access to Bob with the Premium Package for i. | [How to Get a Bob Team](#how-to-get-a-bob-team-for-the-workshop) |
+| ☐ | LPAR reservation extended past the Bob team dates | Compare the end dates of the two TechZone reservations. | [How to Get an LPAR](#how-to-get-an-ibm-i-virtual-machine-aka-lpar) |
+| ☐ | Private key delivered and works | `ssh -i primary_key.pem <myuser>@<myIPaddress>` connects without `UNPROTECTED PRIVATE KEY FILE`. | [Prepare Your Private Key](#prepare-your-private-key), [Deliver the Private Key](#deliver-the-private-key-to-attendees-optional-encryption) |
+| ☐ | `FLGHT400` and `FLGHT401…FLGHT4nn` exist | In a PASE terminal, run `system "CHKOBJ OBJ(QSYS/FLGHT4nn) OBJTYPE(*LIB)"` for `FLGHT400` and for each attendee library (replace `FLGHT4nn` with the library name). No error message means the library exists. This is the same check the script uses. | [IBM i LPAR Setup](#ibm-i-lpar-setup-for-flght400-pick-either-option-1-or-option-2) |
+| ☐ | Attendee table shared | Each attendee has their own library and Dev Port, and only their own `FLGHT4nn` on the library list. | [Option 1, step 8](#8--run-the-setup-for-real), [Option 2, step 8](#8--copy-the-library-if-you-need-a-multi-user-setup) |
+| ☐ | Password set (only if attendees use 5250) | Signing in on the 5250 **Sign On** screen works. The password is shared out of band. | [Set a Password](#set-a-password-for-green-screen-sign-on) |
+| ☐ | `tn5250` installed (only if attendees use 5250) | **Terminals → 5250** in Bob opens the **Sign On** screen. | [Enable the 5250 Terminal](#enable-the-5250-terminal-install-tn5250-once) |
+| ☐ | Node.js 22 installed (Exercise 4 only) | `/QOpenSys/pkgs/lib/nodejs22/bin/node --version` prints `v22.x.x`. | [Install Node.js 22](#install-nodejs-22-required-for-exercise-4-only) |
+| ☐ | Understand installed | The Understand dashboard card shows **Installed**. | — |
+
+### Check the Setup with Bob
+
+Bob can run the library, `tn5250` and Node.js 22 checks for you, read-only. Connect Bob to the LPAR in **IBM i Developer** mode, replace `N` in the first line with your number of attendees, and paste this prompt:
+
+```
+I have N attendees. Run a read-only check of the FLGHT400 lab setup on this IBM i. Do not install, create, change or delete anything. Do not print or change any password, key or IP address. Run only the commands listed here. If a command prints nothing, append ; echo "rc=$?" and treat rc=0 as success. Do not ask me about that.
+
+1. Libraries. Check FLGHT400, then FLGHT401 through FLGHT4nn, where nn is 400 plus the number of attendees. Use one loop in PASE, not one command per library. For each library, run:
+   system "QSYS/CHKOBJ OBJ(QSYS/FLGHT4nn) OBJTYPE(*LIB)"; echo "rc=$?"
+   with FLGHT4nn replaced by the library name. rc=0 means the library exists. Any other rc means it is missing. Also check FLGHT499 once as a negative control. It should NOT exist, so a non-zero rc for it is expected and proves the check detects a missing library. FLGHT499 is not part of the result.
+
+2. tn5250. Run:
+   /QOpenSys/pkgs/bin/tn5250 --version
+   It may print usage text and exit non-zero. That is acceptable. Then run:
+   bash -l -c 'echo $PATH'
+   PASS only if tn5250 runs and /QOpenSys/pkgs/bin is in the PATH.
+
+3. Node.js 22 (Exercise 4 only). Run:
+   /QOpenSys/pkgs/lib/nodejs22/bin/node --version
+   PASS only if the output is v22.x.x.
+
+Report each item (1, 2, 3) as PASS or FAIL with a one-line reason. For item 1, name any missing libraries. At the end, list only the failures. If there are none, say so.
+```
+
+Notes:
+- Run it as the same user the attendees will use. The login-shell PATH check depends on the user profile.
+- `tn5250 --version` prints its usage text and exits with a non-zero code. That counts as a pass. It shows the binary runs, not its version number.
+- The `FLGHT499` line must show a non-zero rc. If it shows rc=0, do not trust the library result.
+- Skip item 3 if you are not running Exercise 4. Skip the `tn5250` part of item 2 if attendees do not use 5250.
+
+#### What the prompt checks and what you still check yourself
+
+| Checklist item | Checked by the prompt | What you still do |
+|---|---|---|
+| `FLGHT400` and `FLGHT401…FLGHT4nn` exist | Yes, item 1 | Nothing |
+| `tn5250` installed | Partly, item 2: the binary runs and `/QOpenSys/pkgs/bin` is in the login-shell PATH | Open **Terminals → 5250** in Bob and confirm the **Sign On** screen appears |
+| Node.js 22 installed | Yes, item 3 | Nothing |
+| Password set | No | Sign in on the 5250 **Sign On** screen |
+| Attendee table shared | No | Confirm each attendee has their own library and Dev Port, and only their own `FLGHT4nn` on the library list |
+| Understand installed | No | Check that the Understand dashboard card shows **Installed** |
+| Private key delivered and works | No | Run `ssh -i primary_key.pem <myuser>@<myIPaddress>` from your own machine |
+| Bob access and **Premium Package for i** | No | Check every attendee in the Bob admin portal |
+| LPAR reservation extended | No | Compare the end dates of the two TechZone reservations |
 
 ## Learning Resources for IBM i
 
