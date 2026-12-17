@@ -72,7 +72,7 @@
                     <img src="img/5250user.png" alt="Sign On screen with the user name entered"/>
                     <div class="step-screenshot-caption">Enter your username, then press <strong>Tab</strong></div>
                   </div>
-                  <div class="info-box">💡 Your password is hidden as you type, so you won't see any characters on the screen. That's normal, but it makes typos easy to miss. We recommend copying the password and pasting it in once you press <strong>Tab</strong> after your username. Paste with <strong>Command+V</strong> on a Mac or <strong>Ctrl+V</strong> on Windows.</div>
+                  <div class="info-box">💡 Your password is hidden as you type, so you won't see any characters on the screen. That's normal, but it makes typos easy to miss. We recommend copying the password and pasting it in once you press <strong>Tab</strong> after your username. Paste with <strong data-os="mac">Command+V</strong><span class="os-both-only"> on a Mac or </span><strong data-os="win">Ctrl+V</strong><span class="os-both-only"> on Windows</span>.</div>
                   <div class="step-screenshot">
                     <img src="img/menuscreen.png" alt="IBM i Main Menu"/>
                     <div class="step-screenshot-caption">Press <strong>Enter</strong> after your password and you'll land on the main menu</div>
@@ -815,7 +815,7 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
                 <div class="step-num">2</div>
                 <div class="step-body">
                   <div class="step-title">Forward your port to your laptop</div>
-                  <div class="step-desc">The app runs on the IBM i, so your laptop needs a tunnel to port <code>30nn</code>. In <strong>PowerShell</strong> / <strong>Windows Terminal</strong> (Windows) or <strong>Terminal</strong> (macOS) on your laptop, from the folder that contains <code>primary_key.pem</code> (for example <code>cd ~/Downloads</code>), run the command below and leave it running. No <code>sudo</code> or administrator rights are needed because port <code>30nn</code> is above 1024.</div>
+                  <div class="step-desc">The app runs on the IBM i, so your laptop needs a tunnel to port <code>30nn</code>. In <span data-os="win"><strong>PowerShell</strong> / <strong>Windows Terminal</strong></span><span class="os-both-only"> (Windows) or </span><span data-os="mac"><strong>Terminal</strong></span><span class="os-both-only"> (macOS)</span> on your laptop, from the folder that contains <code>primary_key.pem</code> (for example <code data-os="mac">cd ~/Downloads</code><span class="os-both-only"> on macOS or </span><code data-os="win">cd $HOME\Downloads</code><span class="os-both-only"> on Windows</span>), run the command below and leave it running. No <code>sudo</code> or administrator rights are needed because port <code>30nn</code> is above 1024.</div>
                   <div class="warn-box">⚠️ Run this on your <strong>laptop</strong>, never in Bob's IBM i PASE terminal.</div>
                   <div class="info-box">🛠️ <strong>Problems?</strong> SSH says <strong>UNPROTECTED PRIVATE KEY FILE</strong>: see <strong>T2</strong>. The command errors or the tunnel will not stay up: see <strong>T3</strong>. Both are in <strong>Lab 4 Troubleshooting</strong> below.</div>
                   <div class="step-prompt"><pre>ssh -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
@@ -831,7 +831,7 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
                 <div class="step-body">
                   <div class="step-title">Open the app</div>
                   <div class="step-desc">Open <code>http://localhost:30nn</code> in your browser.</div>
-                  <div class="info-box">💡 <strong>Nothing showing in your browser?</strong> Make sure your port forward from step 2 is still active and uses your port number. Note that the port number and the look &amp; feel of the generated app may differ from any examples shown. For more help, see <strong>T3</strong> (connection refused or port already used; Windows checks) and <strong>T4</strong> (blank page; all systems) in <strong>Lab 4 Troubleshooting</strong> below.</div>
+                  <div class="info-box">💡 <strong>Nothing showing in your browser?</strong> Make sure your port forward from step 2 is still active and uses your port number. Note that the port number and the look &amp; feel of the generated app may differ from any examples shown. For more help, see <strong>T3</strong> (connection refused or port already used<span data-os="win">; Windows checks</span>) and <strong>T4</strong> (blank page; all systems) in <strong>Lab 4 Troubleshooting</strong> below.</div>
                 </div>
               </div>
               <div class="mode-step">
@@ -854,7 +854,9 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
           </div>
           <div class="uc-body"><div class="uc-body-inner">
             <p class="uc-desc">Only open this if something went wrong. Find the symptom that matches what you see. Everything here applies to your own library, project folder, and port only. Never change another attendee's files or shared server settings.</p>
-            <div class="info-box">🪟 <strong>Mostly for Windows.</strong> These fixes came from a Windows session. <strong>T2</strong> and <strong>T3</strong> are mainly for Windows attendees (PowerShell commands). <strong>T2</strong> also has a short macOS / Linux fix, and the <code>ssh</code> commands in <strong>T3</strong> work on macOS / Linux too. <strong>T1</strong>, <strong>T4</strong> and <strong>T5</strong> apply to every attendee on any operating system.</div>
+            <div class="info-box os-both-only">🪟 <strong>Mostly for Windows.</strong> These fixes came from a Windows session. <strong>T2</strong> and <strong>T3</strong> are mainly for Windows attendees (PowerShell commands). <strong>T2</strong> also has a short macOS / Linux fix, and the <code>ssh</code> commands in <strong>T3</strong> work on macOS / Linux too. <strong>T1</strong>, <strong>T4</strong> and <strong>T5</strong> apply to every attendee on any operating system.</div>
+            <div class="info-box" data-os="win">🪟 <strong>Windows.</strong> <strong>T2</strong> and <strong>T3</strong> have PowerShell commands for Windows laptops. <strong>T1</strong>, <strong>T4</strong> and <strong>T5</strong> apply to every attendee on any operating system.</div>
+            <div class="info-box" data-os="mac">💻 <strong>macOS / Linux.</strong> <strong>T2</strong> has a short macOS / Linux fix, and the <code>ssh</code> commands in <strong>T3</strong> work on macOS / Linux too. <strong>T1</strong>, <strong>T4</strong> and <strong>T5</strong> apply to every attendee on any operating system.</div>
             <div class="mode-steps">
 
               <div class="mode-step">
@@ -871,37 +873,38 @@ curl -I http://127.0.0.1:30nn</pre><button class="copy-btn" aria-label="Copy">Co
               <div class="mode-step">
                 <div class="step-num">2</div>
                 <div class="step-body">
-                  <div class="step-title">T2 — SSH says "UNPROTECTED PRIVATE KEY FILE" (mainly Windows; macOS / Linux fix included)</div>
+                  <div class="step-title">T2 — SSH says "UNPROTECTED PRIVATE KEY FILE"<span class="os-both-only"> (mainly Windows; macOS / Linux fix included)</span></div>
                   <div class="step-desc">SSH refuses a private key that other users on your laptop can read. Fix it from the folder that holds <code>primary_key.pem</code>.</div>
-                  <div class="step-desc mt-m"><strong>macOS / Linux</strong> — in <strong>Terminal</strong>:</div>
-                  <div class="step-prompt"><pre>cd ~/Downloads
+                  <div class="step-desc mt-m" data-os="mac"><strong>macOS / Linux</strong> — in <strong>Terminal</strong>:</div>
+                  <div class="step-prompt" data-os="mac"><pre>cd ~/Downloads
 chmod 600 primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-desc mt-m"><strong>Windows</strong> — in <strong>PowerShell</strong>, first look at who has access:</div>
-                  <div class="step-prompt"><pre>cd $HOME\Downloads
+                  <div class="step-desc mt-m" data-os="win"><strong>Windows</strong> — in <strong>PowerShell</strong>, first look at who has access:</div>
+                  <div class="step-prompt" data-os="win"><pre>cd $HOME\Downloads
 icacls primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-desc mt-s">Your own account must keep access. Other users or groups must not be able to read the key. To remove inherited access and grant read access to only your account, run (as Administrator if it fails):</div>
-                  <div class="step-prompt"><pre>icacls primary_key.pem /inheritance:r /grant:r "$($env:USERNAME):R"</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-desc mt-s">Run <code>icacls primary_key.pem</code> again to confirm, then retry the SSH command from 4.4.</div>
-                  <div class="warn-box">⚠️ <strong>Only if</strong> <code>icacls</code> still lists an unusual <code>BUILTIN\BUILTIN</code> entry (SID <code>S-1-5-32</code>) after the command above, remove that one entry. Do not remove other entries, and ask your IT team if you cannot change permissions safely:<br/><br/><code>icacls primary_key.pem /remove:g "*S-1-5-32"</code></div>
+                  <div class="step-desc mt-s" data-os="win">Your own account must keep access. Other users or groups must not be able to read the key. To remove inherited access and grant read access to only your account, run (as Administrator if it fails):</div>
+                  <div class="step-prompt" data-os="win"><pre>icacls primary_key.pem /inheritance:r /grant:r "$($env:USERNAME):R"</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc mt-s" data-os="win">Run <code>icacls primary_key.pem</code> again to confirm, then retry the SSH command from 4.4.</div>
+                  <div class="warn-box" data-os="win">⚠️ <strong>Only if</strong> <code>icacls</code> still lists an unusual <code>BUILTIN\BUILTIN</code> entry (SID <code>S-1-5-32</code>) after the command above, remove that one entry. Do not remove other entries, and ask your IT team if you cannot change permissions safely:<br/><br/><code>icacls primary_key.pem /remove:g "*S-1-5-32"</code></div>
                 </div>
               </div>
 
               <div class="mode-step">
                 <div class="step-num">3</div>
                 <div class="step-body">
-                  <div class="step-title">T3 — The tunnel will not start, or the browser says "connection refused" (Windows checks)</div>
+                  <div class="step-title">T3 — The tunnel will not start, or the browser says "connection refused"<span data-os="win"> (Windows checks)</span></div>
                   <div class="step-desc">Check, in order:
                     <ul class="detail-list">
-                      <li>The command runs in <strong>PowerShell / Terminal on your laptop</strong>, not in Bob's PASE terminal.</li>
-                      <li>The key file exists. <strong>Windows:</strong> in PowerShell run <code>Test-Path primary_key.pem</code> from the folder that holds it. <strong>macOS / Linux:</strong> run <code>ls primary_key.pem</code>.</li>
+                      <li>The command runs in <strong><span data-os="win">PowerShell</span><span class="os-both-only"> / </span><span data-os="mac">Terminal</span> on your laptop</strong>, not in Bob's PASE terminal.</li>
+                      <li data-os="win">The key file exists. In PowerShell, run <code>Test-Path primary_key.pem</code> from the folder that holds it.<span class="os-both-only"> (Windows)</span></li>
+                      <li data-os="mac">The key file exists. In Terminal, run <code>ls primary_key.pem</code>.<span class="os-both-only"> (macOS / Linux)</span></li>
                       <li>On the first connection SSH asks you to confirm the host fingerprint. Ask your instructor to confirm it before typing <code>yes</code>.</li>
                       <li>The terminal window stays open. If you are back at a plain prompt, the tunnel stopped. Run the command again.</li>
                     </ul>
                   </div>
                   <div class="step-desc mt-s">To make SSH fail loudly when the local port cannot be used, add <code>-N</code> and <code>-o ExitOnForwardFailure=yes</code>:</div>
                   <div class="step-prompt"><pre>ssh -o ExitOnForwardFailure=yes -N -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-desc mt-s"><strong>Windows only:</strong> in a <strong>second</strong> PowerShell window you can test whether the local port is listening. <code>TcpTestSucceeded : True</code> means the tunnel is up:</div>
-                  <div class="step-prompt"><pre>Test-NetConnection 127.0.0.1 -Port 30nn</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc mt-s" data-os="win"><strong>Windows only:</strong> in a <strong>second</strong> PowerShell window you can test whether the local port is listening. <code>TcpTestSucceeded : True</code> means the tunnel is up:</div>
+                  <div class="step-prompt" data-os="win"><pre>Test-NetConnection 127.0.0.1 -Port 30nn</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-s"><strong>Port already used on your laptop?</strong> Keep the remote port <code>30nn</code> and forward to a different local port, for example <code>8080</code>:</div>
                   <div class="step-prompt"><pre>ssh -o ExitOnForwardFailure=yes -N -L 8080:127.0.0.1:30nn -o ServerAliveInterval=15 -i primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-s">Then open <code>http://127.0.0.1:8080</code> instead.</div>
@@ -912,7 +915,7 @@ icacls primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</but
                 <div class="step-num">4</div>
                 <div class="step-body">
                   <div class="step-title">T4 — The browser page is blank (all systems)</div>
-                  <div class="step-desc">In Chrome press <strong>F12</strong>, open the <strong>Console</strong> tab, then press <strong>Ctrl+Shift+R</strong> (hard refresh). Fix the specific red JavaScript error. Do not regenerate the project.</div>
+                  <div class="step-desc">In Chrome press <strong>F12</strong>, open the <strong>Console</strong> tab, then press <strong data-os="win">Ctrl+Shift+R</strong><span class="os-both-only"> / </span><strong data-os="mac">Cmd+Shift+R</strong> (hard refresh). Fix the specific red JavaScript error. Do not regenerate the project.</div>
                   <div class="step-desc mt-s">A common cause is an import Bob generated that does not exist in your installed Carbon version, in <code>src/CreateOrder.jsx</code>:</div>
                   <ul class="detail-list">
                     <li><code>Airplane</code> from <code>@carbon/icons-react</code>: use <code>Plane</code> instead (in the import and every usage).</li>

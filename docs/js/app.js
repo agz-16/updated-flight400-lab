@@ -365,6 +365,7 @@
     // Restore previously entered IP address and selected student on load
     restoreServerSelection();
     restoreStudentSelection();
+    restoreOsSelection();
     refreshBadge();   // shows the "choose" flag if nothing is selected yet
 
     if (gfBadgeNameEl) {
@@ -487,6 +488,80 @@
     highlightSelectedRow(num);
     updateStudentBadge(num, libNum, port, name);
     updateActiveLibraryBanner(num, libNum, port);
+  }
+
+  // ── OS SELECTION ─────────────────────────────────────────────────────────
+  // Saved preference: 'both' (default), 'win' or 'mac'. It is mirrored on <html data-os-view>,
+  // and CSS hides content tagged data-os="win" / data-os="mac" / .os-both-only accordingly.
+  // Separate from library and IP; clearStudent() deliberately leaves it alone.
+  var OS_KEY    = 'flight400-os-v1';
+  var OS_VALUES = ['both', 'win', 'mac'];
+  var OS_LABELS = { both: 'Both', win: 'Windows', mac: 'macOS / Linux' };
+
+  function getOs() {
+    var v = null;
+    try { v = localStorage.getItem(OS_KEY); } catch (e) {}
+    return OS_VALUES.indexOf(v) !== -1 ? v : 'both';
+  }
+
+  function setOs(v) {
+    if (OS_VALUES.indexOf(v) === -1) v = 'both';
+    try { localStorage.setItem(OS_KEY, v); } catch (e) {}
+    document.documentElement.setAttribute('data-os-view', v);
+    syncOsButtons(v);
+  }
+
+  function restoreOsSelection() {
+    var v = getOs();
+    document.documentElement.setAttribute('data-os-view', v);
+    buildOsRow();
+    bindOsPickButtons();
+    syncOsButtons(v);
+  }
+
+  // Step 0.3 sub-step 1 has its own OS buttons (.os-pick-btn). They share state with the badge row.
+  function bindOsPickButtons() {
+    var pick = document.querySelectorAll('.os-pick-btn');
+    for (var i = 0; i < pick.length; i++) {
+      if (pick[i].getAttribute('data-bound')) continue;
+      pick[i].setAttribute('data-bound', '1');
+      pick[i].addEventListener('click', function (e) {
+        setOs(e.currentTarget.getAttribute('data-os-value'));
+      });
+    }
+  }
+
+  // The OS row is built here (not in the HTML pages) so index.html and setup.html share one source.
+  // It is a sibling of the name element, so refreshBadge() never rewrites it.
+  function buildOsRow() {
+    if (!gfBadgeEl || gfBadgeEl.querySelector('.student-badge-os')) return;
+    var row = document.createElement('div');
+    row.className = 'student-badge-os';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Operating system shown in the guide');
+    var label = document.createElement('span');
+    label.className = 'student-badge-os-label';
+    label.textContent = 'OS';
+    row.appendChild(label);
+    OS_VALUES.forEach(function (v) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'student-badge-os-btn';
+      btn.setAttribute('data-os-value', v);
+      btn.textContent = OS_LABELS[v];
+      btn.addEventListener('click', function () { setOs(v); });
+      row.appendChild(btn);
+    });
+    gfBadgeEl.appendChild(row);
+  }
+
+  function syncOsButtons(v) {
+    var btns = document.querySelectorAll('.student-badge-os-btn, .os-pick-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-os-value') === v;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
   }
 
   // ── CONFIRMATION MODAL & PROMPT TOAST ────────────────────────────────────

@@ -120,19 +120,23 @@ In this step, you will be installing two extensions required for the Bob for i L
 
 ---
 
-## 0.3 — Choose Your Server, IP Address and Library Number
+## 0.3 — Choose Your OS, IP Address and Library Number
 
-Now we will connect to the TechZone Application by choosing your server, IP address, and library number.
+Now we will connect to the TechZone Application by choosing your operating system, IP address, and library number.
 
-1. **Locate your assigned IP address and library number** — Your instructor will share the server IP address with you and display a spreadsheet assigning each participant a library number. Each participant has their own copy of the FLIGHT400 application in an isolated library named **FLGHT4nn** (e.g. FLGHT401, FLGHT402). Use only your assigned number throughout the lab so everyone can work independently without overwriting each other.
+1. **Choose your operating system** — Pick the operating system of the computer you are using. The guide then hides commands and keyboard shortcuts that belong to the other system, so you only see what applies to you. You can change this at any time. The choice is also shown at the bottom of the status box in the bottom-right corner of the screen.
+
+   > **What each option means** **Windows:** shows the PowerShell commands and the `Ctrl` keyboard shortcuts. **macOS / Linux:** shows the Terminal commands and the `Cmd` keyboard shortcuts. Linux users should use `Ctrl` in place of `Cmd`. **Both:** shows the commands and shortcuts for every system, with a label on each. This is the default.
+
+2. **Locate your assigned IP address and library number** — Your instructor will share the server IP address with you and display a spreadsheet assigning each participant a library number. Each participant has their own copy of the FLIGHT400 application in an isolated library named **FLGHT4nn** (e.g. FLGHT401, FLGHT402). Use only your assigned number throughout the lab so everyone can work independently without overwriting each other.
 
    > 💡 **Spelling note:** The library name is `FLGHT4nn` — note there is **no "I"** in FLGHT. Your instructor may say "Flight 4-nn" verbally, but when typing always use `FLGHT4nn` (F‑L‑G‑H‑T).
 
-2. **Type in the IP address from your instructor** — Type the IP address provided by your instructor into the box below. You only do this once — all connection settings and prompts across this guide will update to match.
+3. **Type in the IP address from your instructor** — Type the IP address provided by your instructor into the box below. You only do this once — all connection settings and prompts across this guide will update to match.
 
    Your instructor will give you the IP address of your server. Wherever this guide shows `<myIPaddress>`, use that address.
 
-3. **Select your assigned library number** — Find your assigned Student # in the table below and click the **Select** button. A quick confirmation pop-up will appear to verify your choice. Once confirmed, all commands, library names, dev ports, and prompts throughout the guide will automatically update to match your number.
+4. **Select your assigned library number** — Find your assigned Student # in the table below and click the **Select** button. A quick confirmation pop-up will appear to verify your choice. Once confirmed, all commands, library names, dev ports, and prompts throughout the guide will automatically update to match your number.
 
    | Student # | Select | Library | Dev Port | React App URL |
    |:---:|:---:|---|:---:|---|
@@ -159,7 +163,7 @@ Now we will connect to the TechZone Application by choosing your server, IP addr
 
    > 💡 **Note:** The **Dev Port** (`30nn`) is only used later in **Lab 4** when launching the modernized web application.
 
-4. **Verify it is working**
+5. **Verify it is working**
 
    > ✅ **Verify your setup** When setup is complete, you should see a floating status banner in the bottom-right corner of this screen with a green check mark and no warning icon. For example: `✅ Student 8 · FLGHT408 :3008` Your numbers will match the library row you selected. If you see a warning icon or anything looks different, don't worry. See the **Debugging** step below, which explains the common errors and how to fix them. Need help debugging the status banner? `⚠ Set your IP address and library (step 0.3)` — neither your IP nor library has been set up yet. `⚠ Set your library (step 0.3)` — your IP is saved, but you haven't clicked **Select** on your library row. `Student 1 · FLGHT401 :3001 · ⚠ Set your IP address (step 0.3)` — your library is selected, but your IP address is missing. `✅ Student 1 · FLGHT401 :3001` — all set! The green check mark appears, warnings disappear, and your guide is ready. Want to switch or change your current library? This should only be done if you accidentally clicked the wrong library or if the instructor reassigned you to a different library number. To switch, click the **Switch Library** button located to the right of `✅ Active Library: FLGHT4nn (Student #nn) | Dev Port: 30nn`. This will expand all library rows while keeping your currently selected library highlighted. Simply click **Select** on your new library number and confirm the switch.
 
@@ -232,5 +236,72 @@ In this step, we are linking the SSH key with the server to make a connection. Y
    ![Library List scope selected in the Bob chat](img/librarylist.png)
 
    *Verify the chat scope shows Library List*
+
+---
+
+## 0.6 — Check your environment
+
+1. **Check your extensions** — Click the Extensions icon in the Activity Bar. Copy the text below and paste it into the search box. **IBM Bob Premium Package for i** (publisher: IBM) appears in the list.
+
+   ```
+   @installed premium package for i
+   ```
+
+   > **Note:** Use the full phrase `premium package for i`. A shorter search can also list other premium packages you installed for other events.
+
+   Now replace the search with the text below. **IBM i Development Pack** appears in the list.
+
+   ```
+   @installed IBM i Development Pack
+   ```
+
+   Open the Bob chat and click **Agent** or the **+** sign. Confirm that both **IBM i Developer** and **IBM i Database** appear in the mode list.
+
+   > ⚠️ If an extension is missing, go back to step 0.2. If either mode is missing, your IBM Bob account likely has not been linked to your Premium Package for i entitlements yet. Reach out to your manager or IBM representative.
+
+2. **Check your Object Browser filter** — If you cannot find a program, file or menu in the Object Browser, check the filter first. If **Object types** is not `*ALL`, edit the filter and set it to `*ALL` (see step 0.5.3). If the filter is correct and the Object Browser is still empty, continue to the check prompt below. Item 4 shows whether `FLGHT4nn` has objects.
+
+3. **Check your Library List entry** — Click the **+** icon above the Bob chat window. Before you select anything, check that the **New Task in Library List** entry reads `QGPL, QTEMP, FLGHT4nn`. If it lists `FLGHT400` or does not list your library, go back to step 0.5.2. After you select it, the chat footer shows **Library List**.
+
+4. **Run the check prompt** — Open a new task with **New Task in Library List** (step 0.5.4), switch to **IBM i Developer** mode, and paste the prompt below. The prompt only reads. It does not change anything.
+
+   ```
+   Run a read-only check of my FLGHT400 lab environment. Do not install, update, enable, disable, create, change or delete anything. Do not print or change any password, key or IP address. Run only the checks listed here. If a command prints nothing, append ; echo "rc=$?" and treat rc=0 as success. Do not ask me about that.
+
+   My library is FLGHT4nn.
+
+   1. Connection. Run the SQL VALUES USER. PASS only if the result is ITZUSER.
+
+   2. Library exists. In PASE, run:
+      system "QSYS/CHKOBJ OBJ(QSYS/FLGHT4nn) OBJTYPE(*LIB)"; echo "rc=$?"
+      rc=0 means FLGHT4nn exists. Any other rc means it is missing.
+
+   3. Library list. Use the library list tool to read the current library list. PASS only if FLGHT4nn is on it and FLGHT400 is NOT on it. Name any other FLGHT4xx library that is on it.
+
+   4. Library content. Run:
+      SELECT COUNT(*) FROM TABLE(QSYS2.OBJECT_STATISTICS('FLGHT4nn','*ALL'))
+      PASS only if the count is greater than 0. Report the count only. Do not list or open any object.
+
+   Write the report in this order:
+
+   A. The first line must be either "OVERALL: PASS - all 4 checks passed" or "OVERALL: FAIL - N of 4 checks did not pass" (N is the number of FAIL and NOT CHECKED items).
+
+   B. Each item (1 to 4) as PASS, FAIL or NOT CHECKED with a one-line reason.
+
+   C. For each item that is FAIL or NOT CHECKED only, a "What to do next" line in plain English. Use these texts. Give advice only. Do not run anything to fix the problem.
+      - Item 1 FAIL: "You are not connected as ITZUSER. Reconnect using step 0.5.1 with ITZUSER and your primary_key.pem. If it still fails, ask the instructor."
+      - Item 2 FAIL: "Library FLGHT4nn was not found. Check that the library number you picked in step 0.3 matches your row in the attendee table. If it does, ask the instructor, because the library may not have been created."
+      - Item 3 FAIL, FLGHT400 is on the list: "FLGHT400 is on your library list and should not be. In the Code for IBM i extension, open the User Library List section, right-click FLGHT400 and click Remove from Library List. This is like Set as Current Library, but you click the option below it. Only FLGHT4nn should stay."
+      - Item 3 FAIL, FLGHT4nn is not on the list: "FLGHT4nn is not on your library list. Add it in step 0.5.2: in the User Library List section, click the + icon, type FLGHT4nn and press Enter."
+      - Item 4 FAIL: "Library FLGHT4nn is empty or was not found. Ask the instructor."
+      - Any NOT CHECKED: "This check could not run. Check your connection (step 0.5.1) and run the prompt again. If it still cannot run, ask the instructor."
+      Do not add any other sentence and do not guess a cause.
+
+   If every item passes, skip part C and end with: "Your environment is ready."
+   ```
+
+5. **Read the result**
+
+   > First line `OVERALL: PASS`: the connection, library and library list are correct. The report ends with "Your environment is ready." First line `OVERALL: FAIL`: read the "What to do next" lines. Each failing item has its own text. Bob only gives advice. It does not change the library list or create anything.
 
    > 🎉 **Congratulations!** You have completed the environment setup and are now ready to move on to the labs!

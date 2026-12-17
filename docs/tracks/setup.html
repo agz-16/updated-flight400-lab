@@ -91,7 +91,7 @@
                 <div class="step-num">1</div>
                 <div class="step-body">
                   <div class="step-title">Open the Extensions view</div>
-                  <div class="step-desc">Click the Extensions icon in the Activity Bar — the vertical strip of icons on the far left side of Bob — or press <code>Cmd+Shift+X</code> (macOS) or <code>Ctrl+Shift+X</code> (Windows/Linux) to open the Extensions panel.</div>
+                  <div class="step-desc">Click the Extensions icon in the Activity Bar — the vertical strip of icons on the far left side of Bob — or press <code data-os="mac">Cmd+Shift+X</code><span class="os-both-only"> (macOS) or </span><code data-os="win">Ctrl+Shift+X</code><span class="os-both-only"> (Windows/Linux)</span> to open the Extensions panel.</div>
                   <div class="step-screenshot">
                     <img src="img/open-market.png" alt="Extensions icon in the Bob Activity Bar"/>
                     <div class="step-screenshot-caption">Click the Extensions icon in the Activity Bar to open the Extensions panel</div>
@@ -198,15 +198,30 @@
         <!-- Step 3: Library number -->
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">0.3 — Choose Your Server, IP Address and Library Number</div>
+            <div class="uc-title">0.3 — Choose Your OS, IP Address and Library Number</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">Now we will connect to the TechZone Application by choosing your server, IP address, and library number.</p>
+            <p class="uc-desc">Now we will connect to the TechZone Application by choosing your operating system, IP address, and library number.</p>
             <div class="mode-steps">
-              <!-- Sub-step 1: Find IP and library assignment -->
+              <!-- Sub-step 1: Choose operating system -->
               <div class="mode-step">
                 <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">Choose your operating system</div>
+                  <div class="step-desc">Pick the operating system of the computer you are using. The guide then hides commands and keyboard shortcuts that belong to the other system, so you only see what applies to you. You can change this at any time. The choice is also shown at the bottom of the status box in the bottom-right corner of the screen.</div>
+                  <div class="os-pick" role="group" aria-label="Operating system shown in the guide">
+                    <button type="button" class="os-pick-btn" data-os-value="both">Both</button>
+                    <button type="button" class="os-pick-btn" data-os-value="win">Windows</button>
+                    <button type="button" class="os-pick-btn" data-os-value="mac">macOS / Linux</button>
+                  </div>
+                  <div class="info-box"><strong>What each option means</strong><br/><strong>Windows:</strong> shows the PowerShell commands and the <code>Ctrl</code> keyboard shortcuts.<br/><strong>macOS / Linux:</strong> shows the Terminal commands and the <code>Cmd</code> keyboard shortcuts. Linux users should use <code>Ctrl</code> in place of <code>Cmd</code>.<br/><strong>Both:</strong> shows the commands and shortcuts for every system, with a label on each. This is the default.</div>
+                </div>
+              </div>
+
+              <!-- Sub-step 2: Find IP and library assignment -->
+              <div class="mode-step">
+                <div class="step-num">2</div>
                 <div class="step-body">
                   <div class="step-title">Locate your assigned IP address and library number</div>
                   <div class="step-desc">Your instructor will share the server IP address with you and display a spreadsheet assigning each participant a library number. Each participant has their own copy of the FLIGHT400 application in an isolated library named <strong>FLGHT4nn</strong> (e.g. FLGHT401, FLGHT402). Use only your assigned number throughout the lab so everyone can work independently without overwriting each other.</div>
@@ -214,9 +229,9 @@
                 </div>
               </div>
 
-              <!-- Sub-step 2: Enter IP address -->
+              <!-- Sub-step 3: Enter IP address -->
               <div class="mode-step">
-                <div class="step-num">2</div>
+                <div class="step-num">3</div>
                 <div class="step-body">
                   <div class="step-title">Type in the IP address from your instructor</div>
                   <div class="step-desc">Type the IP address provided by your instructor into the box below. You only do this once — all connection settings and prompts across this guide will update to match.</div>
@@ -229,9 +244,9 @@
                 </div>
               </div>
 
-              <!-- Sub-step 3: Select library number -->
+              <!-- Sub-step 4: Select library number -->
               <div class="mode-step">
-                <div class="step-num">3</div>
+                <div class="step-num">4</div>
                 <div class="step-body">
                   <div class="step-title">Select your assigned library number</div>
                   <div class="step-desc">Find your assigned Student # in the table below and click the <strong>Select</strong> button. A quick confirmation pop-up will appear to verify your choice. Once confirmed, all commands, library names, dev ports, and prompts throughout the guide will automatically update to match your number.</div>
@@ -273,9 +288,9 @@
                 </div>
               </div>
 
-              <!-- Sub-step 4: Verify it's working -->
+              <!-- Sub-step 5: Verify it's working -->
               <div class="mode-step">
-                <div class="step-num">4</div>
+                <div class="step-num">5</div>
                 <div class="step-body">
                   <div class="step-title">Verify it is working</div>
                   <div class="info-box" style="margin-top:0;">
@@ -407,6 +422,91 @@
                     <img src="img/librarylist.png" alt="Library List scope selected in the Bob chat"/>
                     <div class="step-screenshot-caption">Verify the chat scope shows Library List</div>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <!-- Step 6: Check your environment -->
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">0.6 — Check your environment</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">Check your extensions</div>
+                  <div class="step-desc">Click the Extensions icon in the Activity Bar. Copy the text below and paste it into the search box. <strong>IBM Bob Premium Package for i</strong> (publisher: IBM) appears in the list.</div>
+                  <div class="step-prompt"><pre>@installed premium package for i</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="info-box"><strong>Note:</strong> Use the full phrase <code>premium package for i</code>. A shorter search can also list other premium packages you installed for other events.</div>
+                  <div class="step-desc">Now replace the search with the text below. <strong>IBM i Development Pack</strong> appears in the list.</div>
+                  <div class="step-prompt"><pre>@installed IBM i Development Pack</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc">Open the Bob chat and click <strong>Agent</strong> or the <strong>+</strong> sign. Confirm that both <strong>IBM i Developer</strong> and <strong>IBM i Database</strong> appear in the mode list.</div>
+                  <div class="warn-box">⚠️ If an extension is missing, go back to step 0.2. If either mode is missing, your IBM Bob account likely has not been linked to your Premium Package for i entitlements yet. Reach out to your manager or IBM representative.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Check your Object Browser filter</div>
+                  <div class="step-desc">If you cannot find a program, file or menu in the Object Browser, check the filter first. If <strong>Object types</strong> is not <code>*ALL</code>, edit the filter and set it to <code>*ALL</code> (see step 0.5.3). If the filter is correct and the Object Browser is still empty, continue to the check prompt below. Item 4 shows whether <code>FLGHT4nn</code> has objects.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">Check your Library List entry</div>
+                  <div class="step-desc">Click the <strong>+</strong> icon above the Bob chat window. Before you select anything, check that the <strong>New Task in Library List</strong> entry reads <code>QGPL, QTEMP, FLGHT4nn</code>. If it lists <code>FLGHT400</code> or does not list your library, go back to step 0.5.2. After you select it, the chat footer shows <strong>Library List</strong>.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">Run the check prompt</div>
+                  <div class="step-desc">Open a new task with <strong>New Task in Library List</strong> (step 0.5.4), switch to <strong>IBM i Developer</strong> mode, and paste the prompt below. The prompt only reads. It does not change anything.</div>
+                  <div class="step-prompt"><pre>Run a read-only check of my FLGHT400 lab environment. Do not install, update, enable, disable, create, change or delete anything. Do not print or change any password, key or IP address. Run only the checks listed here. If a command prints nothing, append ; echo "rc=$?" and treat rc=0 as success. Do not ask me about that.
+
+My library is FLGHT4nn.
+
+1. Connection. Run the SQL VALUES USER. PASS only if the result is ITZUSER.
+
+2. Library exists. In PASE, run:
+   system "QSYS/CHKOBJ OBJ(QSYS/FLGHT4nn) OBJTYPE(*LIB)"; echo "rc=$?"
+   rc=0 means FLGHT4nn exists. Any other rc means it is missing.
+
+3. Library list. Use the library list tool to read the current library list. PASS only if FLGHT4nn is on it and FLGHT400 is NOT on it. Name any other FLGHT4xx library that is on it.
+
+4. Library content. Run:
+   SELECT COUNT(*) FROM TABLE(QSYS2.OBJECT_STATISTICS('FLGHT4nn','*ALL'))
+   PASS only if the count is greater than 0. Report the count only. Do not list or open any object.
+
+Write the report in this order:
+
+A. The first line must be either "OVERALL: PASS - all 4 checks passed" or "OVERALL: FAIL - N of 4 checks did not pass" (N is the number of FAIL and NOT CHECKED items).
+
+B. Each item (1 to 4) as PASS, FAIL or NOT CHECKED with a one-line reason.
+
+C. For each item that is FAIL or NOT CHECKED only, a "What to do next" line in plain English. Use these texts. Give advice only. Do not run anything to fix the problem.
+   - Item 1 FAIL: "You are not connected as ITZUSER. Reconnect using step 0.5.1 with ITZUSER and your primary_key.pem. If it still fails, ask the instructor."
+   - Item 2 FAIL: "Library FLGHT4nn was not found. Check that the library number you picked in step 0.3 matches your row in the attendee table. If it does, ask the instructor, because the library may not have been created."
+   - Item 3 FAIL, FLGHT400 is on the list: "FLGHT400 is on your library list and should not be. In the Code for IBM i extension, open the User Library List section, right-click FLGHT400 and click Remove from Library List. This is like Set as Current Library, but you click the option below it. Only FLGHT4nn should stay."
+   - Item 3 FAIL, FLGHT4nn is not on the list: "FLGHT4nn is not on your library list. Add it in step 0.5.2: in the User Library List section, click the + icon, type FLGHT4nn and press Enter."
+   - Item 4 FAIL: "Library FLGHT4nn is empty or was not found. Ask the instructor."
+   - Any NOT CHECKED: "This check could not run. Check your connection (step 0.5.1) and run the prompt again. If it still cannot run, ask the instructor."
+   Do not add any other sentence and do not guess a cause.
+
+If every item passes, skip part C and end with: "Your environment is ready."</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">5</div>
+                <div class="step-body">
+                  <div class="step-title">Read the result</div>
+                  <div class="info-box">First line <code>OVERALL: PASS</code>: the connection, library and library list are correct. The report ends with "Your environment is ready."<br/>First line <code>OVERALL: FAIL</code>: read the "What to do next" lines. Each failing item has its own text.<br/>Bob only gives advice. It does not change the library list or create anything.</div>
                   <div class="info-box">🎉 <strong>Congratulations!</strong> You have completed the environment setup and are now ready to move on to the labs!</div>
                 </div>
               </div>
